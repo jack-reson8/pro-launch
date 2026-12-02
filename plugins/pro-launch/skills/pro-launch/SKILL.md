@@ -104,3 +104,8 @@ App 屏、官网/落地页、海报、宣传图、"先出几个预览看看"—�
 | 全程 | `skill-skill` | 阶段结束把新坑沉淀成 skill/记忆，并审计本 skill |
 
 **待吸收**（pro-launch 稳定后，反过来读这些 skill 的经验并并入对应阶段细则）：pro-motion 的联系表、技法表、风格帧与"真实渲染+排版"合成法 → 已并入 06b（2026-10-24）；音频先行流程 → 09；post 的网感与系列化 → 10；apple-design 的审查清单 → 06；renhua 的口吻规则 → D14。吸收时只摘可检查的规则，别整段搬。
+
+
+## Hard Enforcement (PreToolUse Hook + Independent Critic)
+- **Physical Gate (`~/.claude/hooks/craft_gate_hook.py`)**: Wired into `PreToolUse` (`Write|Edit|MultiEdit|Bash`). Writing product/site code or deploying before `phase_gate.py` and `docs/critic-review.md` (`VERDICT: PASS`) pass is **physically blocked (exit 2)**.
+- **Independent Critic Subagent**: At every visual phase gate (Style Frames, UI Build, Launch Site/Video), dispatch a fresh Critic subagent with zero builder history (only named reference screenshots + our screenshots + checklist). Write ≥3 concrete gaps + `VERDICT: PASS/FAIL` to `docs/critic-review.md`; `FAIL` blocks shipping.
